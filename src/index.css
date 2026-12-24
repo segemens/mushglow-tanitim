@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-ext-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-ext-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --color-zemin: #111617;
+  --color-kart: #1e2426;
+  --color-vurgu: #8fe0ae;
+  --color-baslik: #ffffff;
+  --color-metin: #b0b5b5;
+  --color-isima: #2f7a52;
+  --color-ahsap: #d9b27c;
+  --color-uyari: #e9d27a;
+  --color-kenar: rgb(143 224 174 / 0.22);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --shadow-parlak: 0 0 18px rgb(143 224 174 / 0.4);
+  --shadow-parlak-guclu: 0 0 28px rgb(143 224 174 / 0.6);
+  --shadow-nokta: 0 0 10px 2px rgb(143 224 174 / 0.6);
+
+  --animate-nefes: nefes 6s ease-in-out infinite;
+  --animate-giris: giris 0.6s ease-out both;
+
+  @keyframes nefes {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.75; }
+  }
+
+  @keyframes giris {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+}
+
+/* Sayfanın sağ altındaki ışıma */
+@utility sayfa-isimasi {
+  background: radial-gradient(
+    ellipse 45rem 38rem at 100% 100%,
+    rgb(70 115 82 / 0.28),
+    transparent
+  );
+}
+
+/* Ürünün üzerine eklenen ışıma: görselle "screen" modunda karışır */
+@utility urun-isimasi {
+  background: radial-gradient(closest-side, rgb(47 122 82 / 0.6), transparent);
+  mix-blend-mode: screen;
+}
+
+/* Çerçevesiz görsellerin kenarlarını zemine karıştırır */
+@utility kenar-yumusat {
+  mask-image: radial-gradient(closest-side, black 86%, transparent);
+}
+
+/* Aktif navbar linkinin altındaki hafif parlama */
+@utility link-isimasi {
+  background: radial-gradient(ellipse 60% 45% at bottom, rgb(143 224 174 / 0.25), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
