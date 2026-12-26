@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
+import logo from '../assets/logo.webp'
 import { useCart } from '../context/CartContext'
 
 const links = [
@@ -10,9 +11,8 @@ const links = [
 
 function Logo() {
   return (
-    <Link to="/" aria-label="MUSHGLOW ana sayfa" className="relative text-2xl tracking-[0.25em] text-baslik md:text-3xl">
-      MUSHGLOW
-      <span className="absolute -top-0.5 -right-1 size-2 rounded-full bg-vurgu shadow-nokta" />
+    <Link to="/">
+      <img src={logo} alt="Mushglow ana sayfa" className="h-11 w-auto md:h-13" />
     </Link>
   )
 }
@@ -22,7 +22,7 @@ export default function Navbar() {
 
   return (
     <header className="border-b border-kenar bg-kart/30">
-      <div className="mx-auto flex max-w-280 flex-col items-center px-5 pt-4 sm:h-20 sm:flex-row sm:justify-between sm:pt-0">
+      <div className="mx-auto flex max-w-280 flex-col items-center px-5 pt-3 sm:h-20 sm:flex-row sm:justify-between sm:pt-0">
         <Logo />
         <nav aria-label="Ana menü" className="flex h-12 sm:-mr-3.5 sm:h-full">
           {links.map(({ to, label }) => (
